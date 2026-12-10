@@ -103,6 +103,29 @@ class DialogHandler:
         self.page.on(PageEvent.DIALOG.value, dialog_handler)
         logger.debug("Dialog handler registered")
 
+    def handle_next_dialog(self, trigger: Callable[[], None], action_func: Callable[..., None],
+                           prompt_text: str = "") -> str:
+        """
+        Run an action that opens a dialog, handle that dialog once and return its text.
+
+        :param trigger: A callable that opens the dialog (e.g. a button click).
+        :param action_func: accept, dismiss or type_and_accept.
+        :param prompt_text: Text for a prompt dialog, used only with type_and_accept.
+        :return: The message shown in the dialog.
+        """
+        def dialog_handler(dialog: PlaywrightDialog) -> None:
+            if prompt_text:
+                action_func(dialog, prompt_text)
+            else:
+                action_func(dialog)
+
+        self.page.once(PageEvent.DIALOG.value, dialog_handler)
+        with self.page.expect_event(PageEvent.DIALOG.value) as dialog_info:
+            trigger()
+        message = dialog_info.value.message
+        logger.info(f"Handled dialog with text: {message}")
+        return message
+
     @staticmethod
     def accept(dialog: PlaywrightDialog) -> None:
         dialog.accept()

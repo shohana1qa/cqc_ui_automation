@@ -6,6 +6,9 @@ from configs.settings import BASE_URL
 from pages.add_remove_elements_page import AddRemoveElementsPage
 from pages.checkboxes_page import CheckboxesPage
 from pages.dropdown_page import DropdownPage
+from pages.dynamic_controls_page import DynamicControlsPage
+from pages.dynamic_loading_page import DynamicLoadingPage
+from pages.javascript_alerts_page import JavaScriptAlertsPage
 from pages.main_page import MainPage
 
 PAGES = {
@@ -13,6 +16,9 @@ PAGES = {
     "Checkboxes": CheckboxesPage,
     "Dropdown": DropdownPage,
     "Add/Remove Elements": AddRemoveElementsPage,
+    "Dynamic Loading": DynamicLoadingPage,
+    "Dynamic Controls": DynamicControlsPage,
+    "JavaScript Alerts": JavaScriptAlertsPage,
 }
 
 
