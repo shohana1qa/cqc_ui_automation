@@ -9,6 +9,8 @@ from framework.ui.pages.base_page import BasePage
 class MainPage(BasePage):
     """Start page that links to every example of the application."""
 
+    PATH = "/"
+
     def __init__(self, page: Page):
         heading = Label(page, page.get_by_role("heading", level=1), "Main page heading")
         super().__init__(page, heading, "Main Page")

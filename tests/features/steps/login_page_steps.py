@@ -13,9 +13,9 @@ def _login(context, username: str, password: str) -> None:
     login_page.login(username, password)
 
 
-@step('I log in with username "{username}" and password "{password}"')
-def step_login_with_credentials(context, username, password):
-    _login(context, username, password)
+@step("I log in with an invalid password")
+def step_login_with_invalid_password(context):
+    _login(context, EnvProvider.test_user(), EnvProvider.invalid_password())
 
 
 @step("I log in with valid credentials")

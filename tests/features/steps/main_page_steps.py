@@ -1,16 +1,8 @@
 """Steps for the main page."""
 
-from behave import given, step, then
+from behave import step, then
 
-from configs.settings import BASE_URL
 from pages.main_page import MainPage
-
-
-@given("the main page is open")
-def step_open_main_page(context):
-    context.browser.open_url(BASE_URL)
-    main_page = context.page_factory.get_page(MainPage)
-    main_page.wait_for_page_to_load()
 
 
 @then('the page title is "{expected_title}"')

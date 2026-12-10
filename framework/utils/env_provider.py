@@ -27,3 +27,8 @@ class EnvProvider:
     def test_password() -> str:
         """Return the password of the valid test account."""
         return EnvProvider._require_env("TEST_PASSWORD")
+
+    @staticmethod
+    def invalid_password() -> str:
+        """Return a wrong password for the negative login check."""
+        return EnvProvider._require_env("INVALID_PASSWORD")

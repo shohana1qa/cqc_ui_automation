@@ -12,13 +12,13 @@ Feature: Main page and form authentication
 
   Scenario: Login fails with an invalid password
     When I follow the "Form Authentication" link
-    And I log in with username "tomsmith" and password "wrong123"
+    And I log in with an invalid password
     Then the current URL ends with "/login"
     And a red message containing "Your password is invalid!" is displayed
 
   Scenario: Login succeeds with valid credentials after a failed attempt
     Given I follow the "Form Authentication" link
-    And I log in with username "tomsmith" and password "wrong123"
+    And I log in with an invalid password
     When I log in with valid credentials
     Then the current URL ends with "/secure"
     And a green message "You logged into a secure area!" is displayed
