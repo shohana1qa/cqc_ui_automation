@@ -32,7 +32,8 @@ def step_click_and_fill_prompt(context, button_text, text):
 
 @then('the dialog text is "{expected_text}"')
 def step_check_dialog_text(context, expected_text):
-    assert context.dialog_text == expected_text, f"Expected dialog text '{expected_text}', but got '{context.dialog_text}'"
+    actual_text = context.dialog_text
+    assert actual_text == expected_text, f"Expected dialog text '{expected_text}', but got '{actual_text}'"
 
 
 @then('the result is "{expected_text}"')

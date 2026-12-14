@@ -68,6 +68,10 @@ class WindowManager:
         logger.debug(f"Total windows count: {len(pages)})")
         self._browser.page = pages[-1]
 
+    def get_windows_count(self) -> int:
+        """Return how many windows (tabs) are open in the current browser context."""
+        return len(self.page.context.pages)
+
     @step("Switch to first window")
     def switch_to_first_window(self) -> None:
         """Switch to the first opened window (tab)."""

@@ -20,3 +20,4 @@ allure-results/
 .env
 downloads/
 *.png
+screenshots/

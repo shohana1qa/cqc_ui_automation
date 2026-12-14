@@ -13,6 +13,7 @@ class Keys(Enum):
     ENTER = 'Enter'
     ESCAPE = 'Escape'
     SHIFT = 'Shift'
+    TAB = 'Tab'
     A = 'a'
     C = 'c'
     V = 'v'

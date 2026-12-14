@@ -4,12 +4,20 @@ from behave import given, then
 
 from configs.settings import BASE_URL
 from pages.add_remove_elements_page import AddRemoveElementsPage
+from pages.broken_images_page import BrokenImagesPage
 from pages.checkboxes_page import CheckboxesPage
+from pages.data_tables_page import DataTablesPage
+from pages.drag_and_drop_page import DragAndDropPage
 from pages.dropdown_page import DropdownPage
 from pages.dynamic_controls_page import DynamicControlsPage
 from pages.dynamic_loading_page import DynamicLoadingPage
+from pages.file_upload_page import FileUploadPage
+from pages.hovers_page import HoversPage
 from pages.javascript_alerts_page import JavaScriptAlertsPage
+from pages.key_presses_page import KeyPressesPage
 from pages.main_page import MainPage
+from pages.multiple_windows_page import MultipleWindowsPage
+from pages.nested_frames_page import NestedFramesPage
 
 PAGES = {
     "main": MainPage,
@@ -19,6 +27,14 @@ PAGES = {
     "Dynamic Loading": DynamicLoadingPage,
     "Dynamic Controls": DynamicControlsPage,
     "JavaScript Alerts": JavaScriptAlertsPage,
+    "Nested Frames": NestedFramesPage,
+    "Multiple Windows": MultipleWindowsPage,
+    "Hovers": HoversPage,
+    "Drag and Drop": DragAndDropPage,
+    "Key Presses": KeyPressesPage,
+    "Data Tables": DataTablesPage,
+    "File Upload": FileUploadPage,
+    "Broken Images": BrokenImagesPage,
 }
 
 
